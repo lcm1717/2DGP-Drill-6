@@ -43,8 +43,9 @@ while running:
     clear_canvas()
     TUK_GROUND.draw(400, 300)
     if dir == 0 and dir_y == 0:
-
-    update_canvas()
+        character.clip_draw(frame * 100, 300, 100, 100, x, y)
+        character.clip_draw(frame * 100, 100, 100, 100, x, y)
+        update_canvas()
     handle_events()
     frame = (frame + 1) % 2
     next_x = x + dir * 5
