@@ -43,6 +43,7 @@ while running:
     clear_canvas()
     TUK_GROUND.draw(400, 300)
     character.clip_draw(frame * 100, 300, 100, 100, x, y)
+    delay(0.2)
     update_canvas()
     handle_events()
     frame = (frame + 1) % 4
