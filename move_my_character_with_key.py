@@ -39,13 +39,24 @@ y = 90
 frame = 0
 dir = 0
 dir_y = 0
+last_dir = 'right'
 while running:
     clear_canvas()
     TUK_GROUND.draw(400, 300)
-    if dir == 0 and dir_y == 0:
-        character.clip_draw(frame * 100, 300, 100, 100, x, y)
-    else:
+
+
+    if dir < 0 or dir_y < 0:
+        character.clip_draw(frame * 100, 0, 100, 100, x, y)
+        last_dir = 'left'
+    elif dir > 0 or dir_y > 0:
         character.clip_draw(frame * 100, 100, 100, 100, x, y)
+        last_dir = 'right'
+    elif dir == 0 and dir_y == 0:
+
+        if last_dir == 'right':
+            character.clip_draw(frame * 100, 300, 100, 100, x, y)  # 오른쪽 바라봄(첫번째 줄)
+        else:
+            character.clip_draw(frame * 100, 200, 100, 100, x, y)  # 왼쪽 바라봄(두번째 줄)
     update_canvas()
     handle_events()
     frame = (frame + 1) % 2
