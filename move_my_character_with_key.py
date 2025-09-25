@@ -42,16 +42,16 @@ dir_y = 0
 while running:
     clear_canvas()
     TUK_GROUND.draw(400, 300)
-    character.clip_draw(frame * 100, 100, 100, 100, x, y)
+    character.clip_draw(frame * 100, 300, 100, 100, x, y)
     update_canvas()
     handle_events()
-    frame = (frame + 1) % 8
+    frame = (frame + 1) % 4
     next_x = x + dir * 5
     next_y = y + dir_y * 5
     if 50 <= next_x <= 800 - 30:
         x = next_x
     if 50 <= next_y <= 600 - 30:
         y = next_y
-    delay(0.05)
+    delay(0.01)
 
 close_canvas()
