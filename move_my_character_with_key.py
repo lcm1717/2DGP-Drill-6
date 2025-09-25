@@ -48,7 +48,10 @@ while running:
     frame = (frame + 1) % 8
     next_x = x + dir * 5
     next_y = y + dir_y * 5
-
+    if 50 <= next_x <= 800 - 50:
+        x = next_x
+    if 50 <= next_y <= 600 - 50:
+        y = next_y
     delay(0.05)
 
 close_canvas()
