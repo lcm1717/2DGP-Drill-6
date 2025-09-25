@@ -46,8 +46,9 @@ while running:
     update_canvas()
     handle_events()
     frame = (frame + 1) % 8
-    x += dir * 5
-    y += dir_y * 5
+    next_x = x + dir * 5
+    next_y = y + dir_y * 5
+
     delay(0.05)
 
 close_canvas()
